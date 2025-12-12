@@ -1,7 +1,8 @@
-use std::fs;
 use std::env;
+use std::fs;
 
 // Reads the string file from inputs/ and returns the string content
+// Example run command: cargo run --bin day01 sample
 pub fn read_input(day: u32) -> String {
     let args: Vec<String> = env::args().collect();
     let is_sample = args.contains(&"sample".to_string());
