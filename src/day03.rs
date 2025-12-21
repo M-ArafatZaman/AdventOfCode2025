@@ -4,16 +4,16 @@ fn largest_kth_subsequence(nums: &[u32], k: usize) -> Vec<u128> {
     let mut stack: Vec<u128> = Vec::new();
     let mut to_remove = nums.len() - k;
 
-    for &digit in nums {
+    nums.iter().for_each(|digit| {
         while to_remove > 0
             && !stack.is_empty()
-            && *stack.last().unwrap() < digit as u128
+            && *stack.last().unwrap() < *digit as u128
         {
             stack.pop();
             to_remove -= 1;
         }
-        stack.push(digit as u128);
-    }
+        stack.push(*digit as u128);
+    });
 
     stack.truncate(k);
     stack
